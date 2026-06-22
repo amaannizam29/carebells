@@ -38,7 +38,7 @@ import android.webkit.WebViewClient;
 public class MainActivity extends Activity {
 
     // ---- Settings ----
-    private static final String  START_URL            = "https://test.carebells.com"; // startURL
+    private static final String  START_URL            = "https://test.carebells.de"; // startURL
     private static final boolean KEEP_SCREEN_ON       = true;
     private static final boolean ALLOW_AUTOPLAY_MEDIA = true;   // Bella speaks without a tap
     private static final boolean ENABLE_ZOOM          = false;
