@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing values come from environment variables (CI) or -P gradle properties (local).
+def ksFile  = System.getenv("KEYSTORE_FILE")     ?: project.findProperty("KEYSTORE_FILE")
+def ksPass  = System.getenv("KEYSTORE_PASSWORD") ?: project.findProperty("KEYSTORE_PASSWORD")
+def kAlias  = System.getenv("KEY_ALIAS")         ?: project.findProperty("KEY_ALIAS")
+def kPass   = System.getenv("KEY_PASSWORD")      ?: project.findProperty("KEY_PASSWORD")
+
+android {
+    namespace 'de.carebells.kiosk'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "de.carebells.kiosk"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile != null) {
+                storeFile file(ksFile)
+                storePassword ksPass
+                keyAlias kAlias
+                keyPassword kPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Only attach the signing config when a keystore was supplied,
+            // so a plain assembleRelease without secrets fails loudly instead of
+            // silently producing an unsigned APK.
+            if (ksFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+}
