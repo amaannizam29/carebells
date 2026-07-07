@@ -83,3 +83,5 @@ Added beyond the JSON, per request: 60% media volume floor, file picker, persist
 Dropped (Fully Kiosk engine only, no WebView equivalent): motion/face/movement/beacon detection, screensaver, Remote Admin, Fully Cloud, MQTT, REST, barcode/NFC, all knox*, volumeLicenseKey, kioskPinEnc, remoteAdminPasswordEnc, exit gesture/PIN.
 
 Enforced by MDM, not the app: home button, volume buttons hardware block (the app instead floors volume), status bar, notifications, other apps, advanced kiosk protection, device admin.
+
+Checkout More info and my portfolio at LaSahil.in
